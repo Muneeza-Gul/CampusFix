@@ -1,0 +1,505 @@
+/* ==========================================================================
+   CampusFix — Homepage & Student Portal Styles
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--green-900) 0%, var(--green-800) 60%, var(--green-700) 100%);
+  color: var(--white);
+  padding: 64px 0 56px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-lead {
+  margin: 0 0 26px;
+  font-size: 1.06rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 56ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero .btn-primary {
+  background-color: var(--white);
+  color: var(--green-900);
+}
+
+.hero .btn-primary:hover {
+  background-color: var(--green-50);
+}
+
+.hero-summary-card {
+  background-color: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  backdrop-filter: blur(4px);
+}
+
+.hero-summary-card h2 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--white);
+}
+
+.hero-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.hero-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--green-900);
+  font-weight: 700;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Quick Stats Strip ---------- */
+.quick-overview {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--grey-200);
+  padding: 20px 0;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.overview-item {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--grey-50);
+  border: 1px solid var(--grey-200);
+}
+
+.overview-value {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--green-800);
+}
+
+.overview-label {
+  font-size: 0.84rem;
+  color: var(--grey-500);
+}
+
+/* ---------- Complaint Form Section ---------- */
+.report-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.form-card {
+  padding: 28px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--grey-900);
+}
+
+.required {
+  color: #b91c1c;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--grey-300);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--grey-900);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--green-700);
+  box-shadow: 0 0 0 3px rgba(27, 94, 63, 0.15);
+}
+
+.form-control.is-invalid {
+  border-color: #b91c1c;
+  background-color: #fffafa;
+}
+
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+}
+
+textarea.form-control {
+  min-height: 118px;
+  resize: vertical;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--grey-500);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field-error {
+  font-size: 0.82rem;
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.upload-box {
+  border: 1.5px dashed var(--grey-300);
+  border-radius: var(--radius-md);
+  background-color: var(--grey-50);
+  padding: 16px;
+}
+
+.upload-box input[type="file"] {
+  width: 100%;
+  font-size: 0.88rem;
+  color: var(--grey-700);
+}
+
+.image-preview-wrap {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  background-color: var(--white);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+}
+
+.image-preview-wrap[hidden] {
+  display: none;
+}
+
+.image-preview-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--grey-200);
+}
+
+.image-preview-meta {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.84rem;
+  color: var(--grey-700);
+}
+
+.image-preview-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.submission-success {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--green-50);
+  border: 1px solid var(--green-600);
+  color: var(--green-900);
+}
+
+.submission-success[hidden] {
+  display: none;
+}
+
+.submission-success h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.submission-success p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+
+.submission-meta {
+  font-size: 0.85rem;
+  color: var(--green-800);
+}
+
+.complaint-card.is-new {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 2px rgba(35, 117, 79, 0.14);
+}
+
+.new-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--green-800);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+}
+
+/* ---------- Info Sidebar ---------- */
+.guide-card {
+  padding: 24px;
+  background-color: var(--white);
+}
+
+.guide-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: var(--green-900);
+}
+
+.guide-list {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  color: var(--grey-700);
+  font-size: 0.92rem;
+  display: grid;
+  gap: 8px;
+}
+
+.future-note {
+  padding: 14px;
+  background-color: var(--grey-50);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  color: var(--grey-700);
+}
+
+.future-note strong {
+  color: var(--green-800);
+}
+
+/* ---------- Complaint Tracking Section ---------- */
+.tracking-section {
+  background-color: var(--grey-100);
+  border-top: 1px solid var(--grey-200);
+}
+
+.tracking-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 16px;
+  background-color: var(--white);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+}
+
+.search-box {
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-btn {
+  border: 1px solid var(--grey-200);
+  background-color: var(--grey-50);
+  color: var(--grey-700);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pill-btn:hover {
+  background-color: var(--green-50);
+  border-color: var(--green-700);
+}
+
+.pill-btn.active {
+  background-color: var(--green-800);
+  border-color: var(--green-800);
+  color: var(--white);
+}
+
+.tracking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.complaint-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.complaint-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.complaint-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--grey-500);
+}
+
+.complaint-location {
+  margin: 0;
+  font-size: 1.03rem;
+  color: var(--green-900);
+}
+
+.complaint-dept {
+  margin: -6px 0 0;
+  font-size: 0.85rem;
+  color: var(--grey-500);
+}
+
+.complaint-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--grey-700);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-note-preview {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--green-50);
+  border-left: 3px solid var(--green-700);
+  font-size: 0.82rem;
+  color: var(--grey-900);
+}
+
+.complaint-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--grey-100);
+  font-size: 0.82rem;
+  color: var(--grey-500);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .hero-grid,
+  .report-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card {
+    padding: 20px;
+  }
+}

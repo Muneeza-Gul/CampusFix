@@ -1,0 +1,359 @@
+/* ==========================================================================
+   CampusFix — Administrator Dashboard Styles
+   ========================================================================== */
+
+.admin-header-bar {
+  background-color: var(--green-900);
+  color: var(--white);
+  padding: 36px 0;
+}
+
+.admin-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.admin-header-bar h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+}
+
+.admin-header-bar p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.95rem;
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-main {
+  padding: 32px 0 52px;
+}
+
+/* ---------- Statistics Cards ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--grey-500);
+}
+
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--green-900);
+  line-height: 1.1;
+}
+
+.stat-foot {
+  font-size: 0.8rem;
+  color: var(--grey-500);
+}
+
+/* ---------- Filter & View Toolbar ---------- */
+.filters-card {
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filter-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--grey-700);
+}
+
+.filter-input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--grey-300);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--grey-900);
+  font-size: 0.9rem;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: var(--green-700);
+  box-shadow: 0 0 0 3px rgba(27, 94, 63, 0.14);
+}
+
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.results-count {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--grey-700);
+}
+
+.view-switch {
+  display: inline-flex;
+  background-color: var(--grey-100);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+
+.view-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--grey-700);
+  cursor: pointer;
+}
+
+.view-btn.active {
+  background-color: var(--white);
+  color: var(--green-800);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Table View ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.complaints-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+
+.complaints-table th,
+.complaints-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--grey-200);
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+.complaints-table th {
+  background-color: var(--grey-50);
+  color: var(--grey-700);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.complaints-table tbody tr:hover {
+  background-color: var(--green-50);
+}
+
+.complaints-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--green-800);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.table-location-main {
+  font-weight: 600;
+  color: var(--grey-900);
+}
+
+.table-location-sub {
+  font-size: 0.8rem;
+  color: var(--grey-500);
+}
+
+.table-desc-snippet {
+  max-width: 260px;
+  color: var(--grey-700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-select {
+  padding: 6px 10px;
+  border: 1px solid var(--grey-300);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--grey-900);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 122px;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: var(--green-700);
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---------- Cards View ---------- */
+.admin-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 18px;
+}
+
+.admin-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-card-title {
+  margin: 0;
+  font-size: 1.04rem;
+  color: var(--green-900);
+}
+
+.admin-card-sub {
+  margin: -6px 0 0;
+  font-size: 0.84rem;
+  color: var(--grey-500);
+}
+
+.admin-card-desc {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--grey-700);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.admin-card-controls {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--grey-100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Modal Admin Controls ---------- */
+.modal-update-panel {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--grey-200);
+  display: grid;
+  gap: 12px;
+}
+
+.modal-update-row {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.modal-update-row .filter-field {
+  flex: 1 1 200px;
+}
+
+.priority-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.priority-subtext {
+  font-size: 0.74rem;
+  color: var(--grey-500);
+}
+
+.btn-approve-inline {
+  padding: 3px 9px;
+  font-size: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--green-700);
+  background-color: var(--green-50);
+  color: var(--green-800);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-approve-inline:hover {
+  background-color: var(--green-800);
+  color: var(--white);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid,
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+}
