@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — CampusFix</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">CF</span>
+          <span>
+            CampusFix
+            <span class="brand-sub">University Maintenance Portal</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          Menu
+        </button>
+
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#report-issue" class="nav-link">Submit Complaint</a></li>
+          <li><a href="index.html#track-complaints" class="nav-link">Track Status</a></li>
+          <li><a href="admin.html" class="nav-link active">Admin Dashboard</a></li>
+          <li class="nav-cta">
+            <a href="index.html#report-issue" class="btn btn-primary btn-sm">Report an Issue</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="demo-banner" id="runtimeStatusBanner" role="status">
+      <div class="container demo-banner-inner">
+        <div>
+          <span class="demo-pill" id="runtimeBannerPill">Checking Backend</span>
+          <span id="runtimeBannerText">
+            Status and priority updates save to browser <code>localStorage</code> and sync with the Student Portal.
+          </span>
+        </div>
+        <a href="index.html" class="btn btn-secondary btn-sm">Back to Student Portal</a>
+      </div>
+    </div>
+
+    <section class="admin-header-bar">
+      <div class="container admin-header-inner">
+        <div>
+          <h1>Maintenance Administrator Dashboard</h1>
+          <p>
+            Review incoming campus maintenance requests, filter by category or building, and update repair statuses.
+          </p>
+        </div>
+        <div class="admin-header-actions">
+          <a href="index.html#report-issue" class="btn btn-outline-light">+ Add New Complaint</a>
+          <button type="button" class="btn btn-secondary" id="adminResetDemoBtn">
+            Reset Sample Data
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="container admin-main">
+      <!-- Statistics Summary -->
+      <section class="stats-grid" aria-label="Complaint statistics">
+        <article class="card stat-card">
+          <span class="stat-label">Total Complaints</span>
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-foot">All logged maintenance requests</span>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Submitted</span>
+          <span class="stat-value" id="statSubmitted">0</span>
+          <span class="stat-foot">Awaiting technician assignment</span>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">In Progress</span>
+          <span class="stat-value" id="statProgress">0</span>
+          <span class="stat-foot">Currently under repair</span>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Resolved</span>
+          <span class="stat-value" id="statResolved">0</span>
+          <span class="stat-foot" id="statResolutionRate">0% completion rate</span>
+        </article>
+      </section>
+
+      <!-- Filters Toolbar -->
+      <section class="card filters-card" aria-label="Filter complaints">
+        <div class="filters-grid">
+          <div class="filter-field">
+            <label for="adminSearchInput">Search</label>
+            <input
+              type="search"
+              id="adminSearchInput"
+              class="filter-input"
+              placeholder="ID, room, department, or keyword..."
+            />
+          </div>
+
+          <div class="filter-field">
+            <label for="adminCategoryFilter">Category</label>
+            <select id="adminCategoryFilter" class="filter-input">
+              <option value="All">All Categories</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="Cleanliness">Cleanliness</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Laboratory Equipment">Laboratory Equipment</option>
+              <option value="Classroom Equipment">Classroom Equipment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="adminLocationFilter">Location (Building)</label>
+            <select id="adminLocationFilter" class="filter-input">
+              <option value="All">All Buildings</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="adminStatusFilter">Status</label>
+            <select id="adminStatusFilter" class="filter-input">
+              <option value="All">All Statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="adminPriorityFilter">Priority</label>
+            <select id="adminPriorityFilter" class="filter-input">
+              <option value="All">All Priorities</option>
+              <option value="Pending Review">Needs Approval</option>
+              <option value="Urgent">Urgent</option>
+              <option value="High">High</option>
+              <option value="Normal">Normal</option>
+              <option value="Low">Low</option>
+              <option value="Unassigned">Unassigned</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="clearFiltersBtn">
+            Clear Filters
+          </button>
+        </div>
+      </section>
+
+      <!-- Results Count & View Switcher -->
+      <div class="results-bar">
+        <div class="results-count" id="resultsCount">Showing 0 complaints</div>
+        <div class="view-switch" role="group" aria-label="Switch layout view">
+          <button type="button" class="view-btn active" id="viewTableBtn" data-view="table">
+            Table View
+          </button>
+          <button type="button" class="view-btn" id="viewCardsBtn" data-view="cards">
+            Cards View
+          </button>
+        </div>
+      </div>
+
+      <!-- Complaints Table / Cards Container -->
+      <section id="adminComplaintsContainer" aria-live="polite"></section>
+    </main>
+
+    <!-- Admin Complaint Detail & Status Update Modal -->
+    <div
+      class="modal-backdrop"
+      id="adminModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="adminModalTitle"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="modal-title" id="adminModalTitle">Complaint Details</h3>
+          <button
+            type="button"
+            class="modal-close"
+            id="adminModalCloseBtn"
+            aria-label="Close modal"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body" id="adminModalBody"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>CampusFix</strong> — Maintenance Operations Console
+        </div>
+        <div class="footer-links">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#report-issue">Report an Issue</a>
+          <a href="index.html#track-complaints">Student Tracker</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/gemini-client.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </body>
+</html>

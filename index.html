@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusFix — University Maintenance Portal</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/student.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">CF</span>
+          <span>
+            CampusFix
+            <span class="brand-sub">University Maintenance Portal</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          Menu
+        </button>
+
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#report-issue" class="nav-link">Submit Complaint</a></li>
+          <li><a href="#track-complaints" class="nav-link">Track Status</a></li>
+          <li><a href="admin.html" class="nav-link">Admin Dashboard</a></li>
+          <li class="nav-cta">
+            <a href="#report-issue" class="btn btn-primary btn-sm">Report an Issue</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="demo-banner" id="runtimeStatusBanner" role="status">
+      <div class="container demo-banner-inner">
+        <div>
+          <span class="demo-pill" id="runtimeBannerPill">Checking Backend</span>
+          <span id="runtimeBannerText">
+            Complaints are saved locally in your browser (<code>localStorage</code>). Checking secure Gemini backend status...
+          </span>
+        </div>
+        <a href="admin.html" class="btn btn-secondary btn-sm">Open Admin Dashboard</a>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-badge">University Facilities &amp; Maintenance</span>
+            <h1>Keep Your Campus Safe, Clean, and Ready to Learn</h1>
+            <p class="hero-lead">
+              Spot a broken projector, leaking pipe, lab equipment fault, or electrical hazard?
+              Submit a maintenance request in under a minute and track repair progress in real time.
+            </p>
+            <div class="hero-actions">
+              <a href="#report-issue" class="btn btn-primary btn-lg" id="heroReportBtn">
+                Report an Issue
+              </a>
+              <a href="#track-complaints" class="btn btn-outline-light btn-lg">
+                Track Complaints
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-summary-card" aria-label="How CampusFix works">
+            <h2>How It Works</h2>
+            <ol class="hero-steps">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Describe the Problem</strong><br />
+                  Select the category, building, and room number, and attach an optional photo.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Receive a Tracking ID</strong><br />
+                  Your complaint is logged immediately with status <em>Submitted</em>.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Track Repair Progress</strong><br />
+                  Follow updates as campus staff move it from <em>In Progress</em> to <em>Resolved</em>.
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Live Campus Summary Strip -->
+      <section class="quick-overview" aria-label="Campus complaint summary">
+        <div class="container overview-grid">
+          <div class="overview-item">
+            <span class="overview-value" id="heroStatTotal">0</span>
+            <span class="overview-label">Total Logged Issues</span>
+          </div>
+          <div class="overview-item">
+            <span class="overview-value" id="heroStatSubmitted">0</span>
+            <span class="overview-label">Submitted</span>
+          </div>
+          <div class="overview-item">
+            <span class="overview-value" id="heroStatProgress">0</span>
+            <span class="overview-label">In Progress</span>
+          </div>
+          <div class="overview-item">
+            <span class="overview-value" id="heroStatResolved">0</span>
+            <span class="overview-label">Resolved</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Complaint Form Section -->
+      <section class="section" id="report-issue">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Student Portal</span>
+            <h2 class="section-title">Report a Maintenance Issue</h2>
+            <p class="section-subtitle">
+              Provide accurate location details so the campus maintenance team can find and fix the issue quickly.
+            </p>
+          </div>
+
+          <div class="report-layout">
+            <div class="card form-card">
+              <form id="complaintForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="category" class="form-label">
+                      Issue Category <span class="required">*</span>
+                    </label>
+                    <select id="category" name="category" class="form-control" required>
+                      <option value="">Select a category...</option>
+                      <option value="Electrical">Electrical</option>
+                      <option value="Plumbing">Plumbing</option>
+                      <option value="Cleanliness">Cleanliness</option>
+                      <option value="Furniture">Furniture</option>
+                      <option value="Laboratory Equipment">Laboratory Equipment</option>
+                      <option value="Classroom Equipment">Classroom Equipment</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <span class="field-error" id="categoryError" hidden></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="department" class="form-label">
+                      Department <span class="required">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="department"
+                      name="department"
+                      class="form-control"
+                      list="departmentSuggestions"
+                      placeholder="e.g., Computer Science"
+                      required
+                    />
+                    <datalist id="departmentSuggestions">
+                      <option value="Computer Science"></option>
+                      <option value="Electrical Engineering"></option>
+                      <option value="Chemistry"></option>
+                      <option value="Physics"></option>
+                      <option value="Business Administration"></option>
+                      <option value="Central Library"></option>
+                      <option value="Student Affairs"></option>
+                    </datalist>
+                    <span class="field-error" id="departmentError" hidden></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="building" class="form-label">
+                      Building <span class="required">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="building"
+                      name="building"
+                      class="form-control"
+                      list="buildingSuggestions"
+                      placeholder="e.g., Science Block A"
+                      required
+                    />
+                    <datalist id="buildingSuggestions">
+                      <option value="Science Block A"></option>
+                      <option value="Engineering Wing"></option>
+                      <option value="Main Library"></option>
+                      <option value="Humanities Hall"></option>
+                      <option value="Student Center"></option>
+                      <option value="North Lecture Complex"></option>
+                    </datalist>
+                    <span class="field-error" id="buildingError" hidden></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="roomNumber" class="form-label">
+                      Room Number <span class="required">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="roomNumber"
+                      name="roomNumber"
+                      class="form-control"
+                      placeholder="e.g., Lab 204 or Room 112"
+                      required
+                    />
+                    <span class="field-error" id="roomNumberError" hidden></span>
+                  </div>
+
+                  <div class="form-group form-group-full">
+                    <label for="description" class="form-label">
+                      Issue Description <span class="required">*</span>
+                    </label>
+                    <textarea
+                      id="description"
+                      name="description"
+                      class="form-control"
+                      maxlength="600"
+                      placeholder="Describe what is broken, any safety risks, and when you noticed it..."
+                      required
+                    ></textarea>
+                    <div class="field-hint">
+                      <span>Be as specific as possible (minimum 10 characters).</span>
+                      <span id="descCount">0 / 600</span>
+                    </div>
+                    <span class="field-error" id="descriptionError" hidden></span>
+                  </div>
+
+                  <div class="form-group form-group-full">
+                    <label for="imageInput" class="form-label">
+                      Optional Photo Evidence
+                    </label>
+                    <div class="upload-box">
+                      <input
+                        type="file"
+                        id="imageInput"
+                        name="image"
+                        accept="image/*"
+                      />
+                      <div class="field-hint" style="margin-top: 6px;">
+                        <span>Accepted formats: JPG, PNG, WebP (resized automatically for preview).</span>
+                      </div>
+
+                      <div class="image-preview-wrap" id="imagePreviewWrap" hidden>
+                        <img
+                          id="imagePreviewImg"
+                          class="image-preview-thumb"
+                          src=""
+                          alt="Uploaded complaint preview"
+                        />
+                        <div class="image-preview-meta">
+                          <div class="image-preview-name" id="imagePreviewName"></div>
+                          <div>Image ready to attach</div>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn btn-danger-soft btn-sm"
+                          id="removeImageBtn"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-lg" id="submitComplaintBtn">
+                    Submit Complaint
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="resetFormBtn">
+                    Clear Form
+                  </button>
+                </div>
+
+                <div class="submission-success" id="submissionSuccess" hidden role="status">
+                  <h3>Complaint Submitted Successfully</h3>
+                  <p>
+                    Your issue has been logged under tracking ID
+                    <strong id="newComplaintId"></strong> with status <strong>Submitted</strong>.
+                  </p>
+                  <p class="submission-meta" id="submissionMeta"></p>
+                  <div class="ai-insight-box" id="submissionAiSummary" hidden></div>
+                  <a href="#track-complaints" class="btn btn-primary btn-sm">
+                    View in Complaint Tracker
+                  </a>
+                </div>
+              </form>
+            </div>
+
+            <aside class="card guide-card" aria-label="Reporting guidelines">
+              <h3>Before You Submit</h3>
+              <ul class="guide-list">
+                <li>
+                  Include exact room or lab numbers (for example, <strong>Lab 302</strong> or
+                  <strong>2nd Floor Washroom</strong>).
+                </li>
+                <li>
+                  Mention urgent safety hazards such as sparking outlets, gas smells, or heavy water leaks right away.
+                </li>
+                <li>
+                  Attaching a clear photo helps technicians bring the right replacement parts on the first visit.
+                </li>
+                <li>
+                  Check the <strong>Track Complaints</strong> section below to avoid duplicate reports for the same room.
+                </li>
+              </ul>
+
+              <div class="future-note">
+                <strong>How AI Triage Works:</strong><br />
+                When running through the secure Node backend with a server-side Gemini API key,
+                descriptions are analyzed to suggest a category, summary, and priority level for
+                administrator review. If AI is unavailable, complaints still submit normally.
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Complaint Tracking Section -->
+      <section class="section tracking-section" id="track-complaints">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Live Status Tracker</span>
+            <h2 class="section-title">Track Submitted Complaints</h2>
+            <p class="section-subtitle">
+              Search by complaint ID, building, department, or keyword, and filter by current repair status.
+            </p>
+          </div>
+
+          <div class="tracking-toolbar">
+            <div class="search-box">
+              <label for="studentSearchInput" class="sr-only">Search complaints</label>
+              <input
+                type="search"
+                id="studentSearchInput"
+                class="form-control"
+                placeholder="Search by ID (e.g., CF-1001), building, room, or issue..."
+              />
+            </div>
+
+            <div class="filter-pills" role="group" aria-label="Filter complaints by status">
+              <button type="button" class="pill-btn active" data-status-filter="All">All</button>
+              <button type="button" class="pill-btn" data-status-filter="Submitted">Submitted</button>
+              <button type="button" class="pill-btn" data-status-filter="In Progress">In Progress</button>
+              <button type="button" class="pill-btn" data-status-filter="Resolved">Resolved</button>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="studentResetDemoBtn">
+              Reset Sample Data
+            </button>
+          </div>
+
+          <div class="tracking-grid" id="studentComplaintsList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Complaint Detail Modal -->
+    <div
+      class="modal-backdrop"
+      id="detailModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modalTitle">Complaint Details</h3>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>CampusFix</strong> — University Maintenance Reporting &amp; Management System
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#report-issue">Report an Issue</a>
+          <a href="#track-complaints">Track Status</a>
+          <a href="admin.html">Admin Dashboard</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/gemini-client.js" defer></script>
+    <script src="js/student.js" defer></script>
+  </body>
+</html>
